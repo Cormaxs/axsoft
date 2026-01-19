@@ -12,6 +12,7 @@ export const registerUser = async (req, res) => {
 
 export const loginUser = async (req, res) => {
   try {
+    console.log("Login request body -> ", req.body);
     const { email, password } = req.body;
     const result = await authService.login(email, password);
     res.json(result);
